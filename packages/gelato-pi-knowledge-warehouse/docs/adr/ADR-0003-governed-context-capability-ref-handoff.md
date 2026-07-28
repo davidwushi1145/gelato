@@ -242,4 +242,4 @@ Phase 0 is complete when:
 - docs describe the pi-agent semantic owner and Agent Core PostgreSQL host owner separately;
 - tests prove the ADR presence and locked constants.
 
-The handoff implementation is represented by the six boundary commits preceding this documentation reconciliation. Acceptance still requires the shared in-memory/PostgreSQL conformance suite, migration refusal test, static leak/duplicate guards, package builds/typechecks, and the ten-case Synthetic clinical baseline gate on the same integrated HEAD.
+The handoff implementation is represented by the six boundary commits preceding this documentation reconciliation. Acceptance still requires the shared in-memory/PostgreSQL conformance suite, migration refusal test, static leak/duplicate guards, package builds/typechecks, and the two-case Synthetic clinical baseline gate on the same integrated HEAD.

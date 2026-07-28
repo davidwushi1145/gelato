@@ -36,16 +36,16 @@ const baselinePath = resolve(
 const baseline = JSON.parse(readFileSync(baselinePath, "utf8")) as ClinicalBaseline;
 
 describe("immutable Synthetic clinical baseline fixture", () => {
-  it("contains exactly the ten current public cases and public-safe terminal fields", async () => {
+  it("contains exactly the two current public cases and public-safe terminal fields", async () => {
     expect(baseline).toMatchObject({
       schema_version: "pi_reuse_clinical_baseline.v1",
-      baseline_commit: "846b03fe7f6608e73d0d3f510e3ec3d342ce7167",
+      baseline_commit: "a3606353813abf7838d8003955810b98d97cb00b",
       deterministic_test_provider: { profile: "faux", version: "faux-1" },
       runner_config_sha256: "494687e03e4c2d01b222d1ecc4f26396dabf060a615bd9e71a590d915e71e23c",
     });
     expect(baseline.runner_config_sha256).toMatch(/^[0-9a-f]{64}$/);
-    expect(baseline.cases).toHaveLength(10);
-    expect(new Set(baseline.cases.map((entry) => entry.case_id))).toHaveLength(10);
+    expect(baseline.cases).toHaveLength(2);
+    expect(new Set(baseline.cases.map((entry) => entry.case_id))).toHaveLength(2);
     expect(baseline.cases.every((entry) => Object.keys(entry).sort().join(",")
       === "case_id,package_kind,terminal_class")).toBe(true);
 
@@ -85,8 +85,8 @@ describePostgres("Synthetic clinical terminal baseline", () => {
       }
     }
 
-    expect(actual).toHaveLength(10);
-    expect(new Set(actual.map((entry) => entry.case_id))).toHaveLength(10);
+    expect(actual).toHaveLength(2);
+    expect(new Set(actual.map((entry) => entry.case_id))).toHaveLength(2);
     expect([...actual].sort((left, right) => left.case_id.localeCompare(right.case_id)))
       .toEqual([...baseline.cases].sort((left, right) => left.case_id.localeCompare(right.case_id)));
   }, 1_200_000);

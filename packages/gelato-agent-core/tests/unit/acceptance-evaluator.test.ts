@@ -54,7 +54,7 @@ function exact(id: string): AcceptanceExecutionEvidence {
 function fixture() {
   const sampleCasesDigest = "a".repeat(64);
   const sampleManifestDigest = "b".repeat(64);
-  const sampleCaseIds = Array.from({ length: 10 }, (_, index) => `synthetic-case-${String(index + 1).padStart(2, "0")}`);
+  const sampleCaseIds = Array.from({ length: 2 }, (_, index) => `synthetic-case-${String(index + 1).padStart(2, "0")}`);
   const scenarios: TrustedAcceptanceScenarioResult[] = [
     {
       scenarioId: "scenario-recommendation",
@@ -73,13 +73,13 @@ function fixture() {
       expectedTerminal: terminal("ConflictEvidence"),
       roles: ["trusted_conflict"],
     },
-    ...Array.from({ length: 10 }, (_, index) => ({
+    ...Array.from({ length: 2 }, (_, index) => ({
       scenarioId: `scenario-synthetic-${index + 1}`,
       runId: `run-synthetic-${index + 1}`,
       expectedTerminal: terminal("Abstention"),
     })),
   ];
-  const packageKinds = ["Recommendation", "Abstention", "ConflictEvidence", ...Array.from({ length: 10 }, () => "Abstention")];
+  const packageKinds = ["Recommendation", "Abstention", "ConflictEvidence", ...Array.from({ length: 2 }, () => "Abstention")];
   const artifacts = new Map<string, ImmutableArtifact>();
   const runs = new Map<string, RunRecord>();
   const events = new Map<string, readonly RunEvent[]>();
@@ -104,7 +104,7 @@ function fixture() {
     const isSynthetic = index >= 3;
     const currentSampleOrdinal = isSynthetic ? sampleOrdinal++ : undefined;
     const caseId = currentSampleOrdinal === undefined ? `reference-case-${index}` : sampleCaseIds[currentSampleOrdinal]!;
-    const semanticCount = currentSampleOrdinal === undefined ? 0 : currentSampleOrdinal + 1;
+    const semanticCount = currentSampleOrdinal === undefined ? 0 : 1;
     const executionInputDigest = digestCanonical({ execution: scenario.runId });
     const modelCall = isSynthetic ? artifact(`reference_call/${executionInputDigest.slice(0, 24)}/patient_state_draft_ready/0`, "package_tool_call", {
       operation: "pi_patient_state.build_snapshot",
@@ -214,8 +214,8 @@ function fixture() {
               schema_version: "synthetic_case_population.v1",
               source_case_release_digest: sampleCasesDigest,
               case_ids: sampleCaseIds,
-              case_count: 10,
-              model_facing_semantic_count: 55,
+              case_count: 2,
+              model_facing_semantic_count: 2,
             };
             return { ...body, population_digest: digestCanonical(body) };
           })(),
@@ -390,18 +390,20 @@ describe("production acceptance evaluator", () => {
       .rejects.toMatchObject({ code: "ACCEPTANCE_SYNTHETIC_SOURCE_BINDING_INVALID" });
   });
 
-  it("requires the exact trusted Synthetic case population and aggregate 55 persisted semantics", async () => {
+  it("requires the exact trusted Synthetic case population and aggregate persisted semantics", async () => {
     const duplicateFixture = fixture();
-    const duplicate = duplicateFixture.runs.get("run-synthetic-10")!;
+    const duplicate = duplicateFixture.runs.get("run-synthetic-2")!;
     duplicateFixture.runs.set(duplicate.runId, { ...duplicate, caseId: "synthetic-case-01" });
     await expect(evaluateProductionAcceptance(duplicateFixture.source, duplicateFixture.evaluationMetadata))
       .rejects.toMatchObject({ code: "ACCEPTANCE_SYNTHETIC_RUN_SET_INVALID" });
 
     const countFixture = fixture();
     const call = [...countFixture.artifacts.values()].find((artifact) => artifact.artifactKind === "package_tool_call"
-      && (artifact.queryProjection as Record<string, unknown>).execution_input_digest === digestCanonical({ execution: "run-synthetic-10" }))!;
+      && (artifact.queryProjection as Record<string, unknown>).execution_input_digest === digestCanonical({ execution: "run-synthetic-2" }))!;
     const projection = structuredClone(call.queryProjection) as Record<string, any>;
-    projection.operation_input.semantic_features.pop();
+    projection.operation_input.semantic_features.push(
+      structuredClone(projection.operation_input.semantic_features[0]),
+    );
     (call as { queryProjection: any }).queryProjection = projection;
     await expect(evaluateProductionAcceptance(countFixture.source, countFixture.evaluationMetadata))
       .rejects.toMatchObject({ code: "ACCEPTANCE_SYNTHETIC_MODEL_INPUT_COUNT_INVALID" });

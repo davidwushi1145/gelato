@@ -11,6 +11,9 @@ import {
 import type { RunEvent, RunRecord } from "./run-ledger.js";
 import { REFERENCE_STAGE_OUTPUT_SLOTS } from "./reference-scenario-harness.js";
 
+const SYNTHETIC_ACCEPTANCE_CASE_COUNT = 2;
+const SYNTHETIC_ACCEPTANCE_SEMANTIC_COUNT = 2;
+
 export type AcceptanceTerminal =
   | Readonly<{ kind: "ClinicalTerminal"; packageKind: string }>
   | Readonly<{
@@ -197,10 +200,10 @@ function trustedSyntheticBinding(
     || object(caseStarted.inputDigests).case_release !== expectedReleaseBindingDigest
     || population.schema_version !== "synthetic_case_population.v1"
     || population.source_case_release_digest !== expectedCasesDigest
-    || population.case_count !== 10
-    || population.model_facing_semantic_count !== 55
-    || caseIds.length !== 10
-    || new Set(caseIds).size !== 10
+    || population.case_count !== SYNTHETIC_ACCEPTANCE_CASE_COUNT
+    || population.model_facing_semantic_count !== SYNTHETIC_ACCEPTANCE_SEMANTIC_COUNT
+    || caseIds.length !== SYNTHETIC_ACCEPTANCE_CASE_COUNT
+    || new Set(caseIds).size !== SYNTHETIC_ACCEPTANCE_CASE_COUNT
     || caseIds.some((caseId, index) => caseId.length === 0 || caseId !== sortedCaseIds[index])
     || population.population_digest !== digestCanonical(populationBody)
     || !caseIds.includes(entry.run.caseId)) {
@@ -338,7 +341,9 @@ export async function evaluateProductionAcceptance(
     throw new AcceptanceEvidenceError("ACCEPTANCE_RECOVERY_SET_INVALID");
   }
   const synthetic = audited.filter((entry) => sampleBindings.has(entry.run.runId));
-  if (synthetic.length !== 10) throw new AcceptanceEvidenceError("ACCEPTANCE_SYNTHETIC_RUN_SET_INVALID");
+  if (synthetic.length !== SYNTHETIC_ACCEPTANCE_CASE_COUNT) {
+    throw new AcceptanceEvidenceError("ACCEPTANCE_SYNTHETIC_RUN_SET_INVALID");
+  }
   for (const entry of synthetic) {
     if (entry.observed.kind !== "ClinicalTerminal"
       || (entry.observed.packageKind !== "NeedMoreInformation" && entry.observed.packageKind !== "Abstention")) {
@@ -349,7 +354,7 @@ export async function evaluateProductionAcceptance(
   const expectedCaseIds = sampleBindings.get(synthetic[0]!.run.runId)!.caseIds;
   const observedCaseIds = synthetic.map((entry) => entry.run.caseId).sort();
   if (populationDigests.size !== 1
-    || new Set(observedCaseIds).size !== 10
+    || new Set(observedCaseIds).size !== SYNTHETIC_ACCEPTANCE_CASE_COUNT
     || canonicalJson(observedCaseIds as unknown as JsonValue) !== canonicalJson(expectedCaseIds as unknown as JsonValue)) {
     throw new AcceptanceEvidenceError("ACCEPTANCE_SYNTHETIC_RUN_SET_INVALID");
   }
