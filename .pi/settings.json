@@ -1,0 +1,61 @@
+{
+  "npmCommand": ["mise", "exec", "node@22", "--", "npm"],
+  "packages": [
+    {
+      "source": "./packages/gelato-pi-knowledge-warehouse",
+      "extensions": ["extensions/**/*.ts"],
+      "skills": ["skills/**"],
+      "prompts": ["prompts/*.md"],
+      "themes": []
+    },
+    {
+      "source": "./packages/gelato-pi-evidence",
+      "extensions": ["extensions/**/*.ts"],
+      "skills": ["skills/**"],
+      "prompts": ["prompts/*.md"],
+      "themes": []
+    },
+    {
+      "source": "./packages/gelato-pi-semantic",
+      "extensions": ["extensions/**/*.ts", "!extensions/experimental/**"],
+      "skills": ["skills/**"],
+      "prompts": ["prompts/*.md"],
+      "themes": []
+    },
+    {
+      "source": "./packages/gelato-pi-patient-state",
+      "extensions": ["extensions/**/*.ts"],
+      "skills": ["skills/**"],
+      "prompts": ["prompts/*.md"],
+      "themes": []
+    },
+    {
+      "source": "./packages/gelato-pi-intervention-planner",
+      "extensions": ["extensions/**/*.ts"],
+      "skills": ["skills/**"],
+      "prompts": ["prompts/*.md"],
+      "themes": []
+    },
+    {
+      "source": "./packages/gelato-pi-clinical-safety-review",
+      "extensions": ["extensions/**/*.ts"],
+      "skills": ["skills/**"],
+      "prompts": ["prompts/*.md"],
+      "themes": []
+    },
+    {
+      "source": "./packages/gelato-pi-final-verifier",
+      "extensions": ["extensions/**/*.ts"],
+      "skills": ["skills/**"],
+      "prompts": ["prompts/*.md"],
+      "themes": []
+    },
+    {
+      "source": "./packages/gelato-schemas",
+      "extensions": [],
+      "skills": [],
+      "prompts": [],
+      "themes": []
+    }
+  ]
+}

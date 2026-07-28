@@ -1,0 +1,88 @@
+{
+	"name": "@earendil-works/pi-agent-core",
+	"version": "0.1.0-research-preview.1",
+	"description": "General-purpose agent with transport abstraction, state management, and attachment support",
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./node": {
+			"types": "./dist/node.d.ts",
+			"import": "./dist/node.js"
+		},
+		"./gelato": {
+			"types": "./dist/gelato/index.d.ts",
+			"import": "./dist/gelato/index.js"
+		},
+		"./gelato/testing": {
+			"types": "./dist/gelato/testing/index.d.ts",
+			"import": "./dist/gelato/testing/index.js"
+		},
+		"./oncoloop": {
+			"types": "./dist/oncoloop/index.d.ts",
+			"import": "./dist/oncoloop/index.js"
+		},
+		"./oncoloop/testing": {
+			"types": "./dist/oncoloop/testing/index.d.ts",
+			"import": "./dist/oncoloop/testing/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"scripts": {
+		"clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+		"build": "npm run clean && tsgo -p tsconfig.build.json",
+		"test": "vitest --run",
+		"test:harness": "vitest --run --config vitest.harness.config.ts",
+		"coverage:harness": "vitest --run --config vitest.harness.config.ts --coverage",
+		"prepack": "npm run build",
+		"prepublishOnly": "npm run clean && npm run build"
+	},
+	"dependencies": {
+		"@earendil-works/pi-ai": "0.1.0-research-preview.1",
+		"ignore": "7.0.5",
+		"typebox": "1.1.38",
+		"yaml": "2.9.0"
+	},
+	"peerDependencies": {
+		"@gelato/schemas": "*"
+	},
+	"peerDependenciesMeta": {
+		"@gelato/schemas": {
+			"optional": true
+		}
+	},
+	"keywords": [
+		"ai",
+		"agent",
+		"llm",
+		"transport",
+		"state-management"
+	],
+	"author": "Mario Zechner",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/earendil-works/pi.git",
+		"directory": "packages/agent"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	},
+	"devDependencies": {
+		"@gelato/schemas": "*",
+		"@types/node": "24.12.4",
+		"@typescript/native-preview": "7.0.0-dev.20260527.2",
+		"@vitest/coverage-v8": "4.1.10",
+		"typescript": "5.9.3",
+		"vitest": "4.1.10"
+	},
+	"private": true
+}

@@ -1,0 +1,45 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": ".",
+    "paths": {
+      "@earendil-works/pi-ai": [
+        "../../pi-ai/dist/index.d.ts"
+      ],
+      "@earendil-works/pi-ai/*": [
+        "../../pi-ai/dist/*.d.ts",
+        "../../pi-ai/dist/providers/*.d.ts"
+      ],
+      "@earendil-works/pi-agent-core": [
+        "../../pi-agent/dist/index.d.ts"
+      ],
+      "@earendil-works/pi-agent-core/*": [
+        "../../pi-agent/dist/*.d.ts"
+      ],
+      "@gelato/schemas": [
+        "../gelato-schemas/dist/index.d.ts"
+      ],
+      "@gelato/schemas/*": [
+        "../gelato-schemas/dist/*.d.ts"
+      ]
+    },
+    "sourceMap": false,
+    "declarationMap": false,
+    "inlineSources": false
+  },
+  "include": [
+    "src/**/*.ts",
+    "extensions/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "tests",
+    "src/internal.ts",
+    "src/internal/**",
+    "src/contracts/**",
+    "src/stores/**",
+    "**/*.test.ts"
+  ]
+}

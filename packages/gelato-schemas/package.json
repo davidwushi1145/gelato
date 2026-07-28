@@ -1,0 +1,34 @@
+{
+  "name": "@gelato/schemas",
+  "version": "0.1.0-research-preview.1",
+  "private": true,
+  "type": "module",
+  "description": "Shared Gelato schema and tool registry contracts.",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./knowledge_entry.schema.json": "./knowledge_entry.schema.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "knowledge_entry.schema.json"
+  ],
+  "scripts": {
+    "build": "tsgo -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "cd ../.. && npm run test:schemas"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidwushi1145/Gelato.git"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

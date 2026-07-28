@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this research preview, cite this software release."
+title: "Gelato: Global Evidence, Local Actions for Jurisdiction-Aware Longitudinal Oncology Decision Support"
+type: software
+version: "0.1.0-research-preview.1"
+date-released: 2026-07-28
+authors:
+  - family-names: "Contributors"
+    given-names: "Gelato"
+repository-code: "https://github.com/davidwushi1145/Gelato"
+license: MIT
+keywords:
+  - oncology
+  - decision support
+  - longitudinal evidence
+  - jurisdiction-aware
+  - research software

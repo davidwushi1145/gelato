@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "paths": {
+      "@earendil-works/pi-ai": ["./pi-ai/dist/index.d.ts"],
+      "@earendil-works/pi-ai/*": ["./pi-ai/dist/*.d.ts", "./pi-ai/dist/providers/*.d.ts"],
+      "@earendil-works/pi-agent-core": ["./pi-agent/dist/index.d.ts"],
+      "@earendil-works/pi-agent-core/*": ["./pi-agent/dist/*.d.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

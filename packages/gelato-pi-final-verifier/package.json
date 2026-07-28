@@ -1,0 +1,102 @@
+{
+  "name": "@gelato/pi-final-verifier",
+  "version": "0.1.0-research-preview.1",
+  "private": true,
+  "type": "module",
+  "description": "Pi package skeleton for fail-closed Gelato final verification and clinician-facing package gating.",
+  "keywords": [
+    "pi-package",
+    "gelato",
+    "clinical-ai",
+    "final-verifier"
+  ],
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "package.json",
+    "dist/extensions/gelato-final-verifier.d.ts",
+    "dist/extensions/gelato-final-verifier.js",
+    "dist/src/contract-seams.d.ts",
+    "dist/src/contract-seams.js",
+    "dist/src/core.d.ts",
+    "dist/src/core.js",
+    "dist/src/guardrails.d.ts",
+    "dist/src/guardrails.js",
+    "dist/src/index.d.ts",
+    "dist/src/index.js",
+    "dist/src/package-builder.d.ts",
+    "dist/src/package-builder.js",
+    "dist/src/redaction.d.ts",
+    "dist/src/redaction.js",
+    "dist/src/ref-safety.d.ts",
+    "dist/src/ref-safety.js",
+    "dist/src/result.d.ts",
+    "dist/src/result.js",
+    "dist/src/schemas.d.ts",
+    "dist/src/schemas.js",
+    "dist/src/tools/final-verifier-tools.d.ts",
+    "dist/src/tools/final-verifier-tools.js",
+    "dist/src/types.d.ts",
+    "dist/src/types.js",
+    "extensions/gelato-final-verifier.ts",
+    "src/contract-seams.ts",
+    "src/core.ts",
+    "src/guardrails.ts",
+    "src/index.ts",
+    "src/package-builder.ts",
+    "src/redaction.ts",
+    "src/ref-safety.ts",
+    "src/result.ts",
+    "src/schemas.ts",
+    "src/tools/final-verifier-tools.ts",
+    "src/types.ts",
+    "docs/adr/2026-07-08-phase0-contract-boundary.md",
+    "docs/contract-review-gates.md",
+    "docs/p0-contract.md",
+    "docs/pack-audit.md",
+    "docs/tools/build-package.md",
+    "docs/tools/verify.md",
+    "prompts/final-verifier-render.md",
+    "skills/gelato-final-verifier/SKILL.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions"
+    ],
+    "skills": [
+      "./skills"
+    ],
+    "prompts": [
+      "./prompts"
+    ]
+  },
+  "scripts": {
+    "build": "tsgo -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "cd ../.. && npm run test:final-verifier",
+    "typecheck": "tsgo -p tsconfig.build.json --noEmit",
+    "typecheck:tests": "tsgo -p tsconfig.test.json --noEmit"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "@gelato/schemas": "*",
+    "typebox": "*"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidwushi1145/Gelato.git"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "@gelato/agent-core",
+  "version": "0.1.0-research-preview.1",
+  "private": true,
+  "type": "module",
+  "description": "Private PostgreSQL durability kernel for the Gelato snapshot orchestrator.",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "migrations"
+  ],
+  "scripts": {
+    "build": "tsgo -p tsconfig.build.json",
+    "typecheck": "tsgo -p tsconfig.test.json --noEmit",
+    "test": "cd ../.. && npm run test:agent-core:unit && npm run test:agent-core:contract && npm run test:agent-core:scenario",
+    "test:postgres": "cd ../.. && npm run test:agent-core:postgres",
+    "agent:synthetic:autonomous": "node dist/src/cli/autonomous-synthetic-agent.js"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "0.1.0-research-preview.1",
+    "@earendil-works/pi-ai": "0.1.0-research-preview.1",
+    "@gelato/pi-clinical-safety-review": "0.1.0-research-preview.1",
+    "@gelato/pi-evidence": "0.1.0-research-preview.1",
+    "@gelato/pi-final-verifier": "0.1.0-research-preview.1",
+    "@gelato/pi-intervention-planner": "0.1.0-research-preview.1",
+    "@gelato/pi-knowledge-warehouse": "0.1.0-research-preview.1",
+    "@gelato/pi-patient-state": "0.1.0-research-preview.1",
+    "@gelato/pi-semantic": "0.1.0-research-preview.1",
+    "@gelato/schemas": "0.1.0-research-preview.1",
+    "pg": "8.22.0"
+  },
+  "devDependencies": {
+    "@types/pg": "8.20.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidwushi1145/Gelato.git"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-semantic-read-layer"
+version = "0.1.0"
+description = "Policy-constrained schema-on-read semantic sidecar for Gelato."
+readme = "semantic_read_layer/PUBLIC_API.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Clinical Semantic Read Layer Maintainers" }
+]
+dependencies = [
+  "duckdb>=1.0"
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest",
+  "ruff",
+  "pyright",
+  "build"
+]
+dev = [
+  "pytest",
+  "ruff",
+  "pyright",
+  "build"
+]
+
+[project.scripts]
+clinical-semantic-read-layer = "semantic_read_layer.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["semantic_read_layer*"]
+exclude = [
+  "tests*",
+  "scripts*",
+  "outputs*",
+  "hosp*",
+  "icu*",
+  "sli*",
+  ".omx*"
+]
+
+[tool.setuptools.package-data]
+semantic_read_layer = ["py.typed"]
+
+[tool.ruff]
+target-version = "py312"

@@ -1,0 +1,59 @@
+{
+  "name": "@gelato/pi-patient-state",
+  "version": "0.1.0-research-preview.1",
+  "private": true,
+  "type": "module",
+  "description": "Pi package for evidence-bound Gelato patient state snapshot tools.",
+  "keywords": [
+    "pi-package",
+    "gelato",
+    "patient-state",
+    "clinical-ai"
+  ],
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "extensions",
+    "skills",
+    "prompts",
+    "docs"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions"
+    ],
+    "skills": [
+      "./skills"
+    ],
+    "prompts": [
+      "./prompts"
+    ]
+  },
+  "scripts": {
+    "build": "tsgo -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "cd ../.. && npm run test:patient-state"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "@gelato/schemas": "*",
+    "typebox": "*"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidwushi1145/Gelato.git"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+._*
+python/clinical-semantic-read-layer/dist/
+**/__pycache__/
+**/*.py[cod]

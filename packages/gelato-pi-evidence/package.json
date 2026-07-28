@@ -1,0 +1,59 @@
+{
+  "name": "@gelato/pi-evidence",
+  "version": "0.1.0-research-preview.1",
+  "private": true,
+  "type": "module",
+  "description": "Pi package for safe Gelato case and knowledge evidence tools.",
+  "keywords": [
+    "pi-package",
+    "gelato",
+    "evidence",
+    "clinical-ai"
+  ],
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "extensions",
+    "skills",
+    "prompts",
+    "docs"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions"
+    ],
+    "skills": [
+      "./skills"
+    ],
+    "prompts": [
+      "./prompts"
+    ]
+  },
+  "scripts": {
+    "build": "tsgo -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "cd ../.. && npm run test:evidence"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "@gelato/schemas": "*",
+    "typebox": "*"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidwushi1145/Gelato.git"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "profileIds": {
+    "domain": "oncoloop_domain_json.v1",
+    "persistence": "oncoloop_persistence_json.v1"
+  },
+  "successful": [
+    {
+      "id": "object-key-order",
+      "input": { "z": 1, "a": [true, null] },
+      "domain": "{\"a\":[true,null],\"z\":1}",
+      "persistence": "{\"a\":[true,null],\"z\":1}"
+    },
+    {
+      "id": "ordinary-string",
+      "input": { "value": "ordinary ASCII" },
+      "domain": "{\"value\":\"ordinary ASCII\"}",
+      "persistence": "{\"value\":\"ordinary ASCII\"}"
+    },
+    {
+      "id": "composed-unicode",
+      "input": { "é": "é" },
+      "domain": "{\"é\":\"é\"}",
+      "persistence": "{\"é\":\"é\"}"
+    },
+    {
+      "id": "decomposed-unicode",
+      "input": { "é": "é" },
+      "domain": "{\"é\":\"é\"}",
+      "persistence": "{\"é\":\"é\"}"
+    }
+  ],
+  "runtimeSuccess": [
+    { "id": "negative-zero", "domain": "0", "persistence": "0" },
+    { "id": "null-prototype", "domain": "{\"a\":1}", "persistence": "{\"a\":1}" },
+    { "id": "shared-child", "domain": "{\"a\":{\"value\":1},\"b\":{\"value\":1}}", "persistence": "{\"a\":{\"value\":1},\"b\":{\"value\":1}}" }
+  ],
+  "profileDifferences": [
+    { "id": "object-undefined", "domain": "{\"kept\":1}", "persistenceError": "UNDEFINED_VALUE" },
+    { "id": "nfc-key-collision", "domainError": "DUPLICATE_NORMALIZED_KEY", "persistence": "{\"é\":1,\"é\":2}" },
+    { "id": "nfc-key-collision-with-undefined", "domainError": "DUPLICATE_NORMALIZED_KEY", "persistenceError": "UNDEFINED_VALUE" }
+  ],
+  "rejections": [
+    { "id": "root-undefined", "code": "UNDEFINED_VALUE" },
+    { "id": "array-undefined", "code": "UNDEFINED_VALUE" },
+    { "id": "nan", "code": "NON_FINITE_NUMBER" },
+    { "id": "positive-infinity", "code": "NON_FINITE_NUMBER" },
+    { "id": "negative-infinity", "code": "NON_FINITE_NUMBER" },
+    { "id": "direct-cycle", "code": "CYCLIC_REFERENCE" },
+    { "id": "indirect-cycle", "code": "CYCLIC_REFERENCE" },
+    { "id": "date", "code": "NON_PLAIN_OBJECT" },
+    { "id": "map", "code": "NON_PLAIN_OBJECT" },
+    { "id": "set", "code": "NON_PLAIN_OBJECT" },
+    { "id": "class-instance", "code": "NON_PLAIN_OBJECT" },
+    { "id": "symbol", "code": "UNSUPPORTED_TYPE" },
+    { "id": "bigint", "code": "UNSUPPORTED_TYPE" },
+    { "id": "function", "code": "UNSUPPORTED_TYPE" },
+    { "id": "accessor", "code": "ACCESSOR_PROPERTY" },
+    { "id": "symbol-key", "code": "SYMBOL_KEY" },
+    { "id": "sparse-array", "code": "SPARSE_ARRAY" },
+    { "id": "throwing-proxy", "code": "REFLECTION_FAILED" }
+  ],
+  "parseRejections": [
+    "{\"b\":1,\"a\":2}",
+    "{ \"a\":1}",
+    "{\"a\":-0}",
+    "{\"a\":1.0}",
+    "{\"a\":1e0}",
+    "{\"a\":\"\\u0061\"}"
+  ],
+  "rawSha256": {
+    "input": "abc",
+    "hex": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+  }
+}

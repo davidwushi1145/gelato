@@ -1,0 +1,174 @@
+{
+  "schema_version": "pi_reuse_boundary_baseline.v1",
+  "baseline_commit": "846b03fe7f6608e73d0d3f510e3ec3d342ce7167",
+  "package_boundaries": {
+    "pi_agent": {
+      "exports": [
+        ".",
+        "./node",
+        "./gelato",
+        "./gelato/testing",
+        "./oncoloop",
+        "./oncoloop/testing",
+        "./package.json"
+      ],
+      "files": [
+        "dist",
+        "README.md"
+      ]
+    },
+    "source_exports": [
+      {
+        "path": "packages/gelato-pi-evidence/src/index.ts",
+        "includes": [
+          "TrustedKnowledgeContextResolverV1",
+          "CasePackStore",
+          "classifyEventPolicy",
+          "eventVisibleInMode",
+          "normalizePolicyMode"
+        ],
+        "excludes": []
+      },
+      {
+        "path": "packages/gelato-pi-patient-state/src/index.ts",
+        "includes": [
+          "SnapshotStore",
+          "SnapshotStoreProfile"
+        ],
+        "excludes": []
+      },
+      {
+        "path": "packages/gelato-schemas/src/index.ts",
+        "includes": [
+          "./canonical-json.ts"
+        ],
+        "excludes": []
+      }
+    ]
+  },
+  "duplicate_inventory": [
+    {
+      "id": "agent_core_knowledge_ref_scope_and_resolver",
+      "path": "packages/gelato-agent-core/src/adapters/knowledge-context-host.ts",
+      "snippets": [
+        "export function deriveKnowledgeContextCapabilityRef",
+        "function scopeMatches",
+        "async resolve(ref: string",
+        "ARTIFACT_HASH_MISMATCH"
+      ]
+    },
+    {
+      "id": "agent_core_case_pack_store_contract",
+      "path": "packages/gelato-agent-core/src/runtime/composition-root.ts",
+      "snippets": [
+        "export interface CasePackStoreContract"
+      ]
+    },
+    {
+      "id": "agent_core_synthetic_policy_filtering",
+      "path": "packages/gelato-agent-core/src/adapters/synthetic-public-case-pack-store.ts",
+      "snippets": [
+        "function assertPublicDomainDecision",
+        "event.domain === \"medication\" && event.model_facing_allowed && !event.report_only"
+      ]
+    }
+  ],
+  "canonical_ownership": {
+    "owner": {
+      "path": "packages/gelato-schemas/src/canonical-json.ts",
+      "includes": [
+        "export function canonicalizeJsonByProfileV1",
+        "export function canonicalizeDomainJsonV1",
+        "export function canonicalizePersistenceJsonV1",
+        "createHash(\"sha256\")"
+      ],
+      "excludes": []
+    },
+    "delegates": [
+      {
+        "path": "packages/gelato-agent-core/src/runtime/canonical-identity.ts",
+        "includes": [
+          "canonicalizePersistenceJsonV1",
+          "sha256HexCanonicalPersistenceJsonV1",
+          "sha256HexV1"
+        ],
+        "excludes": [
+          "function canonicalize(",
+          "createHash(\"sha256\")",
+          "Array.isArray(",
+          "Object.keys(",
+          "Reflect.ownKeys("
+        ]
+      }
+    ]
+  },
+  "canonical_vectors": [
+    {
+      "name": "key_order",
+      "value": {
+        "z": 1,
+        "a": [
+          true,
+          null,
+          "x"
+        ]
+      },
+      "canonical": "{\"a\":[true,null,\"x\"],\"z\":1}",
+      "sha256_hex": "cc31fc728ab32ccfd6543dd8cce686b9633b3c47fbec82c88a466688f3a8cb81"
+    },
+    {
+      "name": "ordinary_unicode",
+      "value": {
+        "word": "café"
+      },
+      "canonical": "{\"word\":\"café\"}",
+      "sha256_hex": "53d99aaba44d80c5f8ae784bccd5927c817523d828b55e174b6b2d6a69aafd7b"
+    },
+    {
+      "name": "arrays_and_numbers",
+      "value": [
+        0,
+        0,
+        1.25,
+        1000000
+      ],
+      "canonical": "[0,0,1.25,1000000]",
+      "sha256_hex": "d3d444d8bb202ba2245e9cdb90cfb25ef45874c2cab39b1e6c6f6c691be78423"
+    }
+  ],
+  "domain_separated_vector": {
+    "identity": {
+      "pipelineVersion": "pipeline-v1",
+      "scenarioId": "scenario-1",
+      "caseId": "case-1",
+      "patientId": "patient-1",
+      "landmarkId": "landmark-1",
+      "objectiveId": "objective-1"
+    },
+    "run_id": "run_v1_58120f1851025d8e2886061f9566eb4ecdb591220700d8a1807ebb80be9d6b88"
+  },
+  "raw_ref_exposure": [
+    {
+      "path": "packages/gelato-agent-core/src/adapters/knowledge-context-host.ts",
+      "snippets": [
+        "artifactRef: knowledgeContextRef",
+        "resolveExact<KnowledgeContextArtifactV1>({ artifactRef: ref",
+        "isRevoked?.(ref, artifact.digest.value)",
+        "repository.revoke(ref, artifact.digest.value, reasonCode)"
+      ]
+    },
+    {
+      "path": "packages/gelato-agent-core/src/runtime/synthetic-agent-runner.ts",
+      "snippets": [
+        "publicationIdentity: Object.freeze",
+        "artifactRef: publication.artifactRef"
+      ]
+    },
+    {
+      "path": "packages/gelato-agent-core/src/cli/synthetic-agent.ts",
+      "snippets": [
+        "JSON.stringify(result)"
+      ]
+    }
+  ]
+}

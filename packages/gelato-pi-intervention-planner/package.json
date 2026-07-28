@@ -1,0 +1,100 @@
+{
+  "name": "@gelato/pi-intervention-planner",
+  "version": "0.1.0-research-preview.1",
+  "private": true,
+  "type": "module",
+  "description": "Pi package for deterministic Gelato intervention candidate planning tools.",
+  "keywords": [
+    "pi-package",
+    "gelato",
+    "intervention-planner",
+    "clinical-ai"
+  ],
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/extensions/gelato-intervention-planner.js",
+    "dist/extensions/gelato-intervention-planner.d.ts",
+    "dist/src/index.js",
+    "dist/src/index.d.ts",
+    "dist/src/tools/intervention-planner-tools.js",
+    "dist/src/tools/intervention-planner-tools.d.ts",
+    "dist/src/guardrails.js",
+    "dist/src/guardrails.d.ts",
+    "dist/src/redaction.js",
+    "dist/src/redaction.d.ts",
+    "dist/src/result.js",
+    "dist/src/result.d.ts",
+    "dist/src/schemas.js",
+    "dist/src/schemas.d.ts",
+    "dist/src/types.js",
+    "dist/src/types.d.ts",
+    "dist/src/trace.js",
+    "dist/src/trace.d.ts",
+    "dist/src/context/context-integrity.js",
+    "dist/src/context/context-integrity.d.ts",
+    "dist/src/context/governed-claim-match.js",
+    "dist/src/context/governed-claim-match.d.ts",
+    "dist/src/context/planner-context.js",
+    "dist/src/context/planner-context.d.ts",
+    "dist/src/policy/rules.js",
+    "dist/src/policy/rules.d.ts",
+    "dist/src/policy/validators.js",
+    "dist/src/policy/validators.d.ts",
+    "extensions",
+    "src/index.ts",
+    "src/tools.ts",
+    "src/tools/intervention-planner-tools.ts",
+    "src/guardrails.ts",
+    "src/redaction.ts",
+    "src/result.ts",
+    "src/schemas.ts",
+    "src/types.ts",
+    "src/trace.ts",
+    "src/context/context-integrity.ts",
+    "src/context/governed-claim-match.ts",
+    "src/context/planner-context.ts",
+    "src/policy/rules.ts",
+    "src/policy/validators.ts",
+    "CHANGELOG.md",
+    "skills",
+    "prompts",
+    "docs"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions"
+    ],
+    "skills": [
+      "./skills"
+    ],
+    "prompts": [
+      "./prompts"
+    ]
+  },
+  "scripts": {
+    "build": "tsgo -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "cd ../.. && npm run test:intervention-planner"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "@gelato/schemas": "*",
+    "typebox": "*"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidwushi1145/Gelato.git"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

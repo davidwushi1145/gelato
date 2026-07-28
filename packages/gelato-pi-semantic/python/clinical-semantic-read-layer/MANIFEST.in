@@ -1,0 +1,14 @@
+exclude MRCONSO.RRF
+exclude .DS_Store
+exclude ._.DS_Store
+global-exclude .DS_Store
+global-exclude ._*
+recursive-exclude outputs *
+recursive-exclude hosp *
+recursive-exclude icu *
+recursive-exclude sli *
+recursive-exclude .omx *
+recursive-exclude .tmp *
+recursive-exclude .pytest_cache *
+recursive-exclude .ruff_cache *
+recursive-exclude tests __pycache__ *

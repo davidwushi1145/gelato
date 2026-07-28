@@ -1,0 +1,69 @@
+{
+  "name": "@gelato/pi-semantic",
+  "version": "0.1.0-research-preview.1",
+  "private": true,
+  "type": "module",
+  "description": "Thin pi package adapter for ClinicalSemanticReadLayer.",
+  "keywords": [
+    "pi-package",
+    "gelato",
+    "clinical-semantic"
+  ],
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "extensions",
+    "skills",
+    "prompts",
+    "docs",
+    "bin",
+    "python/clinical-semantic-read-layer/semantic_read_layer",
+    "python/clinical-semantic-read-layer/MANIFEST.in",
+    "python/clinical-semantic-read-layer/PHYSIONET_DATA_LICENSE.txt",
+    "python/clinical-semantic-read-layer/LICENSE",
+    "python/clinical-semantic-read-layer/pyproject.toml",
+    "python/clinical-semantic-read-layer/requirements.txt"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions"
+    ],
+    "skills": [
+      "./skills"
+    ],
+    "prompts": [
+      "./prompts"
+    ]
+  },
+  "scripts": {
+    "build": "tsgo -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "cd ../.. && npm run test:semantic",
+    "python:cli": "node ./bin/clinical-semantic-read-layer.js --help",
+    "python:install": "python3 -m pip install ./python/clinical-semantic-read-layer"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "typebox": "*"
+  },
+  "bin": {
+    "clinical-semantic-read-layer": "./bin/clinical-semantic-read-layer.js"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidwushi1145/Gelato.git"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

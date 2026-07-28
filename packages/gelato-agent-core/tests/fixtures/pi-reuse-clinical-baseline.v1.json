@@ -1,0 +1,61 @@
+{
+  "schema_version": "pi_reuse_clinical_baseline.v1",
+  "baseline_commit": "846b03fe7f6608e73d0d3f510e3ec3d342ce7167",
+  "deterministic_test_provider": {
+    "profile": "faux",
+    "version": "faux-1"
+  },
+  "runner_config_sha256": "494687e03e4c2d01b222d1ecc4f26396dabf060a615bd9e71a590d915e71e23c",
+  "cases": [
+    {
+      "case_id": "synthetic_case_0001",
+      "terminal_class": "ClinicalTerminal",
+      "package_kind": "Abstention"
+    },
+    {
+      "case_id": "synthetic_case_0002",
+      "terminal_class": "ClinicalTerminal",
+      "package_kind": "Abstention"
+    },
+    {
+      "case_id": "synthetic_case_0003",
+      "terminal_class": "ClinicalTerminal",
+      "package_kind": "Abstention"
+    },
+    {
+      "case_id": "synthetic_case_0004",
+      "terminal_class": "ClinicalTerminal",
+      "package_kind": "Abstention"
+    },
+    {
+      "case_id": "synthetic_case_0005",
+      "terminal_class": "ClinicalTerminal",
+      "package_kind": "Abstention"
+    },
+    {
+      "case_id": "synthetic_case_0006",
+      "terminal_class": "ClinicalTerminal",
+      "package_kind": "Abstention"
+    },
+    {
+      "case_id": "synthetic_case_0007",
+      "terminal_class": "ClinicalTerminal",
+      "package_kind": "Abstention"
+    },
+    {
+      "case_id": "synthetic_case_0008",
+      "terminal_class": "ClinicalTerminal",
+      "package_kind": "Abstention"
+    },
+    {
+      "case_id": "synthetic_case_0009",
+      "terminal_class": "ClinicalTerminal",
+      "package_kind": "Abstention"
+    },
+    {
+      "case_id": "synthetic_case_0010",
+      "terminal_class": "ClinicalTerminal",
+      "package_kind": "Abstention"
+    }
+  ]
+}

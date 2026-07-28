@@ -1,0 +1,13 @@
+{
+  "schema_version": "gelato.synthetic_case_pack_manifest.v1",
+  "data_classification": "fully_synthetic",
+  "contains_real_patient_data": false,
+  "contains_oracle_labels": false,
+  "output_artifacts": {
+    "agent_visible_cases": {
+      "path": "agent_visible_cases.jsonl",
+      "sha256": "b0fcb00aea9c0c64a9683d0c08819342b3026d1b9b2416ae640e4182eb694dc0",
+      "size_bytes": 2933
+    }
+  }
+}
